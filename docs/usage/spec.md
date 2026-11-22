@@ -1,10 +1,10 @@
 ---
 generated:
   by: Claude
-  model: Sonnet 5.5
-  effort: unrecorded
+  model: Sonnet 5.5 and Opus 5.5
+  effort: unrecorded and medium
   date: 2026-10-16
-  edited: 2026-11-13
+  edited: 2026-11-22
 ---
 
 # Site spec (v2)
@@ -14,11 +14,13 @@ generated:
     `bin/ddm preview` publishes and serves them locally (M3a). Nothing is live until the server exists (M5–M7).
     Names may still change; see [open questions](../design/open-questions.md#spec-naming).
 
-The spec has seven top-level parts:
+The spec has nine top-level keys (the `Spec` struct in `ddm/internal/spec/spec.go`):
 - **system**: where the server's own config comes from;
 - **paths**: where ddm keeps things;
 - **domains**, and the **private_domain** where private mounts live;
 - **taxa**: the vocabulary used to classify sites;
+- **nav**: the links in the shared toolbar;
+- **robots**: the crawler policy;
 - **workflows**: reusable build recipes;
 - **sites**: repo + workflow + where it's mounted.
 

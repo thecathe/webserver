@@ -1,10 +1,10 @@
 ---
 generated:
   by: Claude
-  model: Sonnet 5.5
-  effort: unrecorded
+  model: Sonnet 5.5 and Opus 5.5
+  effort: unrecorded and medium
   date: 2026-10-16
-  edited: 2026-11-13
+  edited: 2026-11-22
 ---
 
 # Roadmap
@@ -21,9 +21,9 @@ transfers, droplets, DNS, Tailscale, tokens, cutover) stop and wait for your go-
 | — | Shared-styling design session (D27), looking at the M3a preview | **done** 2026-10-17 (D43) |
 | M3b | The remaining sites, and styling adapters per generator | |
 | M4 | Forest side: `forest-public.toml`, views, the notes filter in the fork | |
-| M5 | NixOS host config | **built** 2026-10-18; VM test passes; install next (needs the GitHub token) |
+| M5 | NixOS host config | **done** 2026-10-18; VM test passes; installed on the droplet |
 | M6 | ddm daemon | |
-| M7 | Cutover | |
+| M7 | Cutover | **done**: live 2026-10-18 |
 
 ## M1: spec v2 + `ddm` skeleton (done)
 - A new `ddm/` Go module. The legacy `webserver/`, `deploy.yaml`, hand-written `Caddyfile` and `deploy-dots` Action

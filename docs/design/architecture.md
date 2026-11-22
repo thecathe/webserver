@@ -1,17 +1,19 @@
 ---
 generated:
   by: Claude
-  model: Sonnet 5.5
-  effort: unrecorded
+  model: Sonnet 5.5 and Opus 5.5
+  effort: unrecorded and medium
   date: 2026-10-16
-  edited: 2026-11-13
+  edited: 2026-11-22
 ---
 
 # Architecture
 
 !!! warning "Partly implemented"
-    Building (M2), publishing, `site://` links and the generated Caddyfile (M3a) work, and can be previewed
-    locally. The daemon, its loops and the server itself (M5–M7) are still design.
+    Building (M2), publishing, `site://` links and the generated Caddyfile (M3a) work, and the server (M5) has been
+    live since the cutover on 2026-10-18 (M7). The daemon (M6) drawn below is still design: until it exists,
+    `ddm-deploy.service` publishes every site on a timer, and `ddm-rebuild.service` (switch the server to this
+    repo's latest config) is started by hand (`nix/modules/ddm.nix`).
 
 ```text
              this repo (spec + workflows + ddm + NixOS config)
@@ -159,13 +161,11 @@ All three views build from the same checkout, with different generated configs:
 
 | View | Config | Effect |
 |---|---|---|
-| public | `forest-public.toml` (D26) | `[forest.tag.private] behaviour = "hide"`, plus redirect meta rules that expose only the `@jpears` and `@cathe` people pages |
+| public | `forest-public.toml` (D26, D51) | `[forest.publish] tags = ["public"]`: only trees tagged `public` (or under `trees/public/`) are built; every other tree is unpublished and links to it are plain text |
 | private | `forest.toml` (today's dev config) | nothing hidden; redirect meta shown as external links |
 
-The "keep only tagged" rule doesn't exist yet. It is a small addition to the forester fork (`thecathe/ocaml-forester`,
-next to the existing tag-hide code in `lib/compiler/State.ml`'s `plant_article` and
-`lib/frontend/Forest_util.ml`). It warns loudly instead of changing behaviour silently, which matches the fork's own
-guiding constraint.
+The "keep only tagged" rule is `[forest.publish]` in the forester fork (`thecathe/ocaml-forester`), built for D51, which
+replaced the earlier "hide what is tagged `private`" view.
 
 For now the two configs are kept by hand (D26). Both live at the forest repo root, because forester failed with a
 config in a subdirectory. If they start to drift, the scripts in `thecathe/vscode-forester` (which already provide
@@ -173,9 +173,11 @@ config in a subdirectory. If they start to drift, the scripts in `thecathe/vscod
 
 ## Secrets
 
-All held once, in this repo, encrypted with agenix (or sops-nix; still open):
+All held once, in this repo, encrypted with agenix (`secrets/`, `secrets.nix`):
 - a fine-grained GitHub token (Contents: read-only, all your repos; D57);
-- the Cloudflare DNS token;
-- the Tailscale auth key.
+- the Cloudflare DNS token.
+
+There is no Tailscale auth key: the droplet was joined to the tailnet by hand once (`tailscale up`), and its state
+survives rebuilds in `/var/lib/tailscale` (`nix/hosts/droplet/default.nix`).
 
 No content repo holds any secret.
