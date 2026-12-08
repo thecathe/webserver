@@ -9,7 +9,12 @@ let
   read = f: builtins.replaceStrings ["\n"] [""] (builtins.readFile f);
   cathe = read ./keys/cathe.pub;
   # The droplet's host key, generated before the install (docs: Operations).
-  droplet = let f = ./keys/droplet.pub; in if builtins.pathExists f then [(read f)] else [];
+  droplet = let
+    f = ./keys/droplet.pub;
+  in
+    if builtins.pathExists f
+    then [(read f)]
+    else [];
   everyone = [cathe] ++ droplet;
 in {
   "cloudflare.age".publicKeys = everyone;
