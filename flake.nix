@@ -58,8 +58,14 @@
 
     # `nix fmt` formats the .nix files with alejandra, the formatter of the
     # author's other Nix repositories (dots, hosts), at the version this flake's
-    # nixpkgs pins.
-    formatter.x86_64-linux = pkgs.alejandra;
+    # nixpkgs pins. It skips .ddm/: ddm's own clones of the devlog and the forest
+    # are in there (git-ignored, reset by ddm at every build), and alejandra does
+    # not read .gitignore. It matches an exclusion against the path as it walks
+    # it, so the `./` form is for `nix fmt` with no arguments (it walks `.`), the
+    # absolute one for a target given in full.
+    formatter.x86_64-linux = pkgs.writeShellScriptBin "alejandra" ''
+      exec ${pkgs.alejandra}/bin/alejandra --exclude ./.ddm --exclude "$PWD/.ddm" "$@"
+    '';
 
     # Installed with nixos-anywhere, then updated by ddm-rebuild.service.
     nixosConfigurations.droplet = nixpkgs.lib.nixosSystem {
