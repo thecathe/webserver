@@ -56,6 +56,11 @@
 
     nixosModules.ddm = ddmModule;
 
+    # `nix fmt` formats the .nix files with alejandra, the formatter of the
+    # author's other Nix repositories (dots, hosts), at the version this flake's
+    # nixpkgs pins.
+    formatter.x86_64-linux = pkgs.alejandra;
+
     # Installed with nixos-anywhere, then updated by ddm-rebuild.service.
     nixosConfigurations.droplet = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
