@@ -286,7 +286,7 @@ sites:
   #   description: membranes API documentation
 
   demos:
-    repo: thecathe/demos
+    repo: thecathe/group-demos
     workflow: ocaml-notebook
     params: { ml_dir: ocaml }
     taxa: [demo, project]

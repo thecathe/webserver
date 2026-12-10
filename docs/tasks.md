@@ -4,7 +4,7 @@ generated:
   model: Sonnet 5.5
   effort: xhigh
   date: 2026-10-16
-  edited: 2026-11-21
+  edited: 2026-12-10
 ---
 
 # Your to-dos
@@ -119,6 +119,11 @@ moving it to **Done** with a date. Claude adds to this page whenever work leaves
 
 - [ ] **PhD: a Project?** (added 2026-10-17). `trees/project/phd.tree` has both `\taxon{Project}` and
   `\taxon{Summary}` commented out, so I left it; indimo and mebi are now Projects.
+- [ ] **Follow the `demos` repository's rename on the droplet** (added 2026-12-10). `thecathe/demos` is now
+  `thecathe/group-demos` (it became a `group`), and `sites.yaml` names the new one for the `demos` site. Nothing is
+  urgent: GitHub redirects the old name for clones and the API until a new repository takes it, so the site keeps
+  building. When convenient: push this repo, then `ssh root@<droplet IP> systemctl start ddm-rebuild`, and check
+  that `demos.cathe.dev` still builds (it was last built on 2026-11-09, so it may be stale for other reasons).
 
 ## Done
 
